@@ -90,4 +90,124 @@ TIME - O(N)
 SPACE - O(1)
 
 Question - 3
-LeetCode - 
+LeetCode - 169
+Majority Element 
+Brute Force - 
+class Solution {
+    public int majorityElement(int[] nums) {
+        int n = nums.length;
+
+        for(int i=0; i<n; i++){
+            int count = 0;
+            for(int j=0; j<n; j++){
+                if(nums[i] == nums[j]){
+                    count++;
+                }
+            }
+            if(count > n/2){
+                return nums[i];
+            }
+        }
+        return -1;
+    }
+}
+TLE Error 
+TIME - O(N^2)
+SPACE - O(1)
+
+Better Approach - 
+class Solution {
+    public int majorityElement(int[] nums) {
+        int n = nums.length;
+        Arrays.sort(nums);
+        return nums[n / 2];
+    }
+}
+TIME - O(NlogN)
+SPACE - O(1)
+
+Optimal Approch - 
+Moore Voting Algoritham
+class Solution {
+    public int majorityElement(int[] nums) {
+
+        int candidate = 0;
+        int count = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+
+            if (count == 0) {
+                candidate = nums[i];
+            }
+
+            if (candidate == nums[i]) {
+                count++;
+            } else {
+                count--;
+            }
+        }
+
+        return candidate;
+    }
+}
+TIME - O(N)
+SPACE - O(1)
+
+Question - 4
+LeetCode - 268
+Brute Force - 
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n = nums.length;
+        for (int i = 0; i <= n; i++) {
+            boolean found = false;
+            for (int j = 0; j < n; j++) {
+                if (nums[j] == i) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                return i;
+            }
+        }
+        return -1;
+    }
+}
+TIME - O(N^2)
+SPACE - O(1)
+
+Better Approch - 
+Extra Space 
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n = nums.length;
+        boolean[] freq = new boolean[n + 1];
+        for(int i = 0; i < n; i++){
+            freq[nums[i]] = true;
+        }
+        for(int i = 0; i <= n; i++){
+            if(!freq[i]){
+                return i;
+            }
+        }
+        return -1;
+    }
+}
+TIME - O(N)
+SPACE - O(N)
+
+Optimal Approach 
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n = nums.length;
+        int sum = 0;
+        for(int i = 0; i < n; i++){
+            sum = sum + nums[i];
+        }
+        int maxSum = (n * (n + 1)) / 2;
+        return maxSum - sum;
+    }
+}
+TIME - O(N)
+SPACE - O(1)
