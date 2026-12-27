@@ -47,5 +47,47 @@ Time - O(N)
 Space - O(1)
 
 Question - 2
-LeetCode - 
+LeetCode - 53
+Maximum Subarray 
+Brute Force 
+TLE
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int maxSum = Integer.MIN_VALUE;
+        for(int i = 0; i < nums.length; i++) {
+            int sum = 0;
+            for(int j = i; j < nums.length; j++) {
+                sum = sum + nums[j];
+                maxSum = Math.max(maxSum, sum);
+            }
+        }
+        return maxSum;
+    }
+}
+TIME - O(N^2)
+SPACE - O(1)
 
+Optimal
+Kadane's Algo 
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int maxSum = Integer.MIN_VALUE;
+        int sum = 0;
+        for(int i = 0; i < nums.length; i++) {
+            sum = sum + nums[i];
+
+            if(sum > maxSum) {
+                maxSum = sum;
+            }
+            if(sum < 0){
+                sum = 0;
+            }
+        }
+        return maxSum;
+    }
+}
+TIME - O(N)
+SPACE - O(1)
+
+Question - 3
+LeetCode - 
